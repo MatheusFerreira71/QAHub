@@ -44,7 +44,7 @@ Este é o fluxo dos projetos testados **com** o QAHub. O Git do próprio QAHub e
 - **Problema de ambiente exige um texto** com o que aconteceu, de até 1000 caracteres.
 - **Motivo da reprovação:** texto obrigatório, de até 1000 caracteres, e até 5 imagens opcionais, em JPG ou PNG de até 5 MB cada. Vídeo não é aceito.
 - **Rodada nova antes do resultado:** se ninguém iniciou o teste (Pendente), a rodada nova substitui a que estava na fila. Em andamento, ela só pode ser liberada depois do resultado.
-- **A lista de serviços vem só da pipeline.** O dev não remove serviço da lista. Para corrigir, sobe outro commit.
+- **A lista de serviços vem da pipeline** ou, quando ela falha, do cadastro à mão. O dev não remove serviço da lista. Para corrigir, envia outro commit.
 - **QA removido do projeto ou inativado:** os chamados abertos dele voltam para a fila, sem responsável. Um teste em andamento é encerrado sem resultado, e o chamado volta para Pendente na mesma rodada. Os resultados já registrados continuam no histórico, com o nome da pessoa.
   Antes de a remoção ou a inativação valer, o Admin confirma em uma janela que diz quantos chamados voltam para a fila e se há teste em andamento. Sem chamado aberto, a remoção não pede confirmação.
 
@@ -71,6 +71,19 @@ Um endereço e um segredo por projeto. O contrato é do QAHub, então serve para
 - O Admin gera o segredo em Configurar, na aba Pipeline. Ele aparece uma vez só. Depois, a tela mostra os 4 últimos caracteres.
 - Gerar outro segredo invalida o anterior na hora. O novo precisa ir para a pipeline de cada repositório.
 - A situação da conexão vem do último aviso: Não conectada, Aguardando aviso, Conectada, Com problema ou Pausada (projeto arquivado).
+
+### Cadastro à mão
+
+Serve para quando o webhook falha. Leva os mesmos dados e segue as mesmas regras de um aviso da pipeline.
+
+- **Não libera para teste:** o chamado novo fica Em preparação.
+- **Chamado que já existe:** com o mesmo projeto e o mesmo código, os serviços entram nele, e o título e o autor não mudam. Vale para o serviço que faltou e para a correção de um reprovado.
+- **Autor:** o Dev cadastra só em nome próprio. O QA e o Admin escolhem um Dev do projeto. Projeto sem Dev não aceita cadastro à mão.
+- **Serviços:** a pessoa marca os que mudaram, entre os do Docker Compose, e informa branch, commit e tag. O endereço da imagem é fixo, e a tag da versão estável é recusada.
+- **Projeto sem Docker Compose:** o chamado é cadastrado sem serviços.
+- **Branch sem o código do card:** a tela só avisa. Os próximos avisos da pipeline não entram no chamado.
+- **Projetos disponíveis:** só os ativos. Para Dev e QA, só os de que a pessoa participa.
+- **Origem:** o serviço cadastrado assim aparece com "À mão" na coluna Recebido, e o QAHub guarda quem cadastrou.
 
 ### Webhook de saída
 
@@ -207,6 +220,7 @@ O QAHub inicia containers na máquina de quem testa. Trate toda imagem e todo co
 
 Não assuma uma resposta. Pergunte e registre neste arquivo quando for decidido.
 
+- Quando gravar o digest da imagem no cadastro à mão, já que o QAHub não acessa o registry.
 - Framework de interface do renderer.
 - Banco de dados e fila do backend.
 - Hospedagem do backend, nos ambientes Dev e Prod.
