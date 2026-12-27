@@ -66,7 +66,7 @@ Este é o fluxo dos projetos testados **com** o QAHub. O Git do próprio QAHub e
 
 ### Webhook de entrada
 
-Um endereço e um segredo por projeto. O contrato é do QAHub, então serve para qualquer pipeline. Campos: código do card, título, autor (e-mail), branch, commit e lista de serviço e imagem.
+Um endereço e um segredo por projeto. O contrato é do QAHub, então serve para qualquer pipeline. Campos: código do card, título, autor (e-mail), branch, commit e lista de serviços, cada um com a imagem e o digest.
 
 - O Admin gera o segredo em Configurar, na aba Pipeline. Ele aparece uma vez só. Depois, a tela mostra os 4 últimos caracteres.
 - Gerar outro segredo invalida o anterior na hora. O novo precisa ir para a pipeline de cada repositório.
@@ -74,7 +74,7 @@ Um endereço e um segredo por projeto. O contrato é do QAHub, então serve para
 
 ### Cadastro à mão
 
-Serve para quando o webhook falha. Leva os mesmos dados e segue as mesmas regras de um aviso da pipeline.
+Serve para quando o webhook falha. Leva os mesmos dados, menos o digest, e segue as mesmas regras de um aviso da pipeline.
 
 - **Não libera para teste:** o chamado novo fica Em preparação.
 - **Chamado que já existe:** com o mesmo projeto e o mesmo código, os serviços entram nele, e o título e o autor não mudam. Vale para o serviço que faltou e para a correção de um reprovado.
@@ -210,7 +210,10 @@ O QAHub inicia containers na máquina de quem testa. Trate toda imagem e todo co
 - Confira o compose no cadastro e de novo antes de executar. Recuse `privileged`, socket do Docker, pastas da máquina e `build`.
 - Aceite do webhook só imagens do mesmo repositório que o compose já usa naquele serviço. Muda a tag, nunca o endereço.
 - Exija assinatura (HMAC) no webhook, com o segredo do projeto.
-- Guarde o digest da imagem em cada rodada, porque uma tag pode mudar de conteúdo.
+- Guarde o digest da imagem em cada rodada, porque uma tag pode mudar de conteúdo:
+  - **Pelo webhook:** a pipeline envia o digest junto com a imagem.
+  - **À mão:** o app grava o digest no primeiro início do teste, depois de baixar a imagem e antes de subir o sistema. O servidor não acessa o registry.
+  - **Depois de gravado:** o app sobe a imagem pelo digest, e não pela tag, também nas outras tentativas da rodada. O serviço herdado leva o digest para a rodada nova.
 - Não use `--privileged`, não monte o socket do Docker nem pastas do usuário no container.
 - Chame o Docker com `spawn` ou `execFile` e argumentos em array. Nunca use `exec` nem `shell: true` com texto vindo do chamado.
 - O renderer não acessa Node nem `child_process`: mantenha `contextIsolation` ligado e exponha no preload só as ações necessárias.
@@ -220,7 +223,6 @@ O QAHub inicia containers na máquina de quem testa. Trate toda imagem e todo co
 
 Não assuma uma resposta. Pergunte e registre neste arquivo quando for decidido.
 
-- Quando gravar o digest da imagem no cadastro à mão, já que o QAHub não acessa o registry.
 - Framework de interface do renderer.
 - Banco de dados e fila do backend.
 - Hospedagem do backend, nos ambientes Dev e Prod.
