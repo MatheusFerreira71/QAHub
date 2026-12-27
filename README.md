@@ -22,7 +22,7 @@ As regras completas estão no [CLAUDE.md](CLAUDE.md).
 
 | Repositório | Responsabilidade | Stack | Situação |
 |---|---|---|---|
-| `qa-hub-client` | Aplicativo desktop | Electron | Ainda não criado |
+| [qa-hub-client](https://github.com/MatheusFerreira71/qa-hub-client) | Aplicativo desktop e design system | Electron | Criado, só com o design system |
 | `qa-hub-server` | Backend | NestJS | Ainda não criado |
 
 ## Previews
@@ -32,6 +32,7 @@ Nenhum preview publicado ainda.
 ## Documentação
 
 - [CLAUDE.md](CLAUDE.md): regras do fluxo, arquitetura, vocabulário, segurança e decisões em aberto.
+- [Design system](https://github.com/MatheusFerreira71/qa-hub-client/tree/main/design-system): tokens, ícones e CSS de referência dos componentes.
 
 ## Situação
 

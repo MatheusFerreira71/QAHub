@@ -123,7 +123,6 @@ Quem cria o projeto não entra como participante, e o projeto pode ser salvo sem
   README.md                apresentação do projeto e links dos repos e previews
   CLAUDE.md
   ESTADO.md                controle entre sessões, só local
-  design-system/           tokens, CSS e página de consulta, só local por enquanto
   <repo>/                  checkout principal, na branch padrão
   <repo>.worktrees/
     <branch>/              uma worktree por tarefa
@@ -143,7 +142,7 @@ Atualize esta tabela e a do `README.md` ao criar cada repo.
 | Repo | Responsabilidade | Stack | Situação |
 |---|---|---|---|
 | `QAHub` | Documentação do projeto (esta pasta) | Markdown | Criado |
-| `qa-hub-client` | Frontend: aplicativo desktop | Electron | Ainda não criado |
+| `qa-hub-client` | Frontend: aplicativo desktop e design system | Electron | Criado, só com o design system |
 | `qa-hub-server` | Backend | NestJS | Ainda não criado |
 
 ## Design
@@ -158,18 +157,18 @@ Fonte da verdade: arquivo **QA Hub** no Penpot, acessível pelo MCP `penpot`.
 - `Style Guide`: componentes, paleta, tipografia, espaçamento e raio.
 - Temas de tokens: `Light` e `Dark`.
 
-A pasta `design-system/` é a cópia local dos tokens e componentes. Leia `design-system/README.md` antes de criar interface.
+A pasta `qa-hub-client/design-system/` é a cópia local dos tokens e componentes. Leia `qa-hub-client/design-system/README.md` antes de criar interface.
 
 Regras:
 
 - Não altere o arquivo do Penpot sem pedido explícito.
-- Quando um token mudar no Penpot, atualize `design-system/tokens.json` e rode `node design-system/build.mjs`.
+- Quando um token mudar no Penpot, atualize `qa-hub-client/design-system/tokens.json` e rode `node qa-hub-client/design-system/build.mjs`.
   Não edite `tokens.css` nem `preview-data.js` à mão.
 - Nos componentes, use tokens semânticos (`text.primary`, `bg.surface`, `status.success.bg`).
   Os tokens base (`brand.primary.500`) e o hexadecimal não mudam com o tema.
 - Fonte: Inter. No editor do Docker Compose, JetBrains Mono (token `code`). Espaçamento: 2xs 2, xs 4, sm 8, ms 12, md 16, lg 24. Raio: md 8, lg 16, full 100.
 - Itens por página nas listas principais: 10 chamados, 9 projetos e 12 usuários. As quantidades e os totais das telas do Penpot são só exemplo.
-- As medidas fixas das telas do Penpot são de 1440 px. No código, siga as regras de largura do README.
+- As medidas fixas das telas do Penpot são de 1440 px. No código, siga as regras de largura do README do design system.
 - Se uma tela ou estado não existir no design, pergunte antes de inventar.
 
 ## Segurança da execução local
@@ -191,6 +190,5 @@ O QAHub inicia containers na máquina de quem testa. Trate toda imagem e todo co
 Não assuma uma resposta. Pergunte e registre neste arquivo quando for decidido.
 
 - Framework de interface do renderer.
-- Se o `design-system/` entra no repo `QAHub`.
 - Banco de dados e fila do backend.
 - Como o banco do sistema testado recebe dados iniciais, já que cada execução começa vazia.
