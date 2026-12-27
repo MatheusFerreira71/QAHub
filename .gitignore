@@ -1,0 +1,9 @@
+# Este repo guarda só a documentação do QAHub.
+# Tudo na raiz é ignorado, e só sobe o que estiver liberado com "!" abaixo.
+/*
+
+!/.gitignore
+!/README.md
+!/CLAUDE.md
+
+# Para liberar uma pasta inteira: !/nome-da-pasta/
