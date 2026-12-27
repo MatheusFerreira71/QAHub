@@ -166,11 +166,12 @@ Leia [docs/fluxo-git.md](docs/fluxo-git.md) antes de criar branch, commitar, abr
 
 Fonte da verdade: arquivo **QA Hub** no Penpot, acessível pelo MCP `penpot`.
 
-- `Principais`: telas Dashboard, Projetos e Usuários, em 1440x1024, e o Dashboard com chamado em preparação.
+- `Principais`: telas Dashboard, Projetos e Usuários, em 1440x1024, e o Dashboard com chamado em preparação e em teste.
 - `Acesso`: login, recuperação e criação de senha e os e-mails de senha.
 - `Usuários`: cadastro, Meu perfil, visualização e edição de usuário.
 - `Projetos`: cadastro e configuração de projeto, com dados gerais, usuários, Docker Compose e pipeline.
 - `Chamados`: chamado antes do teste, com serviços, liberação e versão nova.
+- `Teste do chamado`: iniciar, subir o sistema, testar, parar e registrar o resultado.
 - `Style Guide`: componentes, paleta, tipografia, espaçamento e raio.
 - Temas de tokens: `Light` e `Dark`.
 
