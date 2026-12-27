@@ -32,6 +32,7 @@ Nenhum preview publicado ainda.
 ## Documentação
 
 - [CLAUDE.md](CLAUDE.md): regras do fluxo, arquitetura, vocabulário, segurança e decisões em aberto.
+- [Fluxo Git](docs/fluxo-git.md): branches, commits, versões, releases e regras do GitHub.
 - [Design system](https://github.com/MatheusFerreira71/qa-hub-client/tree/main/design-system): tokens, ícones e CSS de referência dos componentes.
 
 ## Situação

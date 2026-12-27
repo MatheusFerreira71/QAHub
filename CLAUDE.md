@@ -14,6 +14,8 @@ Conflitos entre branches aparecem depois, na `develop`, e são do time.
 
 ### Fluxo do chamado
 
+Este é o fluxo dos projetos testados **com** o QAHub. O Git do próprio QAHub está em [docs/fluxo-git.md](docs/fluxo-git.md).
+
 1. O dev sobe a branch. A pipeline gera as imagens dos serviços alterados, publica no registry e chama o webhook do projeto.
 2. O chamado fica Em preparação e junta as imagens que chegarem com o mesmo código do card. Se o webhook falhar, dá para cadastrar o chamado à mão.
 3. O dev confere a lista de serviços e clica em "Liberar para teste". O chamado entra na fila como Pendente, sem responsável.
@@ -82,7 +84,7 @@ Um endereço `https` por projeto, opcional, que pode ser da pipeline ou do kanba
 
 ## Arquitetura
 
-- **App desktop:** Electron. O processo main controla o Docker local por `child_process`. O renderer só exibe a interface e fala com o main por IPC.
+- **App desktop:** Electron, só para Windows por enquanto. O processo main controla o Docker local por `child_process`. O renderer só exibe a interface e fala com o main por IPC.
 - **Backend:** NestJS. Recebe e envia webhooks, com reenvio quando o destino falha.
 - **Pipeline:** a da empresa, como GitHub Actions, GitLab CI ou Azure Pipelines. Publica uma tag única por commit e mantém a `main` atualizada.
 - **Registry:** o da empresa, como AWS ECR ou Azure Container Registry. O endereço vem do compose.
@@ -123,9 +125,11 @@ Quem cria o projeto não entra como participante, e o projeto pode ser salvo sem
   README.md                apresentação do projeto e links dos repos e previews
   CLAUDE.md
   ESTADO.md                controle entre sessões, só local
+  docs/
+    fluxo-git.md           fluxo Git dos repos de código
   <repo>/                  checkout principal, na branch padrão
   <repo>.worktrees/
-    <branch>/              uma worktree por tarefa
+    <nome>/                uma worktree por tarefa, com o nome da branch sem o prefixo
 ```
 
 - Na raiz, comandos git valem só para a documentação. Para código, rode de dentro do repo ou da worktree.
@@ -144,6 +148,19 @@ Atualize esta tabela e a do `README.md` ao criar cada repo.
 | `QAHub` | Documentação do projeto (esta pasta) | Markdown | Criado |
 | `qa-hub-client` | Frontend: aplicativo desktop e design system | Electron | Criado, só com o design system |
 | `qa-hub-server` | Backend | NestJS | Ainda não criado |
+
+## Git
+
+Leia [docs/fluxo-git.md](docs/fluxo-git.md) antes de criar branch, commitar, abrir PR ou mexer em release. Ele prevalece sobre skills de Git. O essencial:
+
+- **`QAHub` (esta pasta):** só documentação. Commit e push direto na `main`, sem PR.
+- **Repos de código:** `develop` é a integração e `main` é a produção. Tudo entra por PR, com merge commit.
+- **Branch:** nasce da `origin/develop`, em worktree, com prefixo `feature/`, `fix/`, `chore/`, `refactor/`, `docs/`, `test/` ou `revert/`. Só `hotfix/` nasce da `main`.
+- **Commits:** Conventional Commits. O tipo define a versão, e ninguém cria tag à mão.
+- **Cards:** são as issues do GitHub, ligadas na descrição do PR com `Closes #12`. O número não vai no nome da branch.
+- **Ordem de release:** o server sai antes do client e continua compatível com clients antigos.
+- **Permissão:** commit, push, PR, merge e rebase só quando o usuário pedir ou autorizar.
+- **Repos públicos:** não commite nada que não possa ser lido por qualquer pessoa.
 
 ## Design
 
@@ -191,4 +208,7 @@ Não assuma uma resposta. Pergunte e registre neste arquivo quando for decidido.
 
 - Framework de interface do renderer.
 - Banco de dados e fila do backend.
+- Hospedagem do backend, nos ambientes Dev e Prod.
+- Assinatura do instalador do Windows. Sem ela, o Windows mostra um alerta ao instalar.
+- Até quando o server aceita versões antigas do client.
 - Como o banco do sistema testado recebe dados iniciais, já que cada execução começa vazia.
